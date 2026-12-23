@@ -1,7 +1,7 @@
 Pod::Spec.new do |s|
   s.name         = "OSETCoreToBidRCAdapter"
-  s.version      = "7.0.3.2"
-  s.summary      = "AdSet广告对接Tobid适配器"
+  s.version      = "7.0.3.3"
+  s.summary      = "OSET iOS 广告聚合适配器"
   s.description  = <<-DESC
                     OSETSDK 是一个专业的广告聚合SDK，提供高效的广告展示和收益优化功能。
                     DESC

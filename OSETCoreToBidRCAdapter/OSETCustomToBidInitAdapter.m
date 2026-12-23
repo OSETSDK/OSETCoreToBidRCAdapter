@@ -25,8 +25,9 @@
 - (AWMCustomAdapterVersion *)basedOnCustomAdapterVersion {
     return  [AWMCustomAdapterVersion V2_0];
 }
+/// 向聚合平台报告当前适配器的发布版本。
 - (NSString *)adapterVersion {
-    return @"2.0.0";
+    return @"7.0.3.3";
 }
 - (NSString *)networkSdkVersion {
     return [OSETManager version];
@@ -44,7 +45,10 @@
     }
     
 }
+
+/// ToBid 在初始化前和隐私配置变更时回调，只有明确开启时才启用 OSET 客户端个性化广告。
 - (void)didRequestAdPrivacyConfigUpdate:(NSDictionary *)config {
-    WindMillPersonalizedAdvertisingState personalizedAdvertisingState = [WindMillAds getPersonalizedAdvertisingState];
+    WindMillPersonalizedAdvertisingState state = [WindMillAds getPersonalizedAdvertisingState];
+    [OSETManager shareInstance].isEnablePersonalAds = (state == WindMillPersonalizedAdvertisingStateOn);
 }
 @end
